@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #f1f4f1;
+    --foreground: #212b2b;
+    --card: #ffffff;
+    --card-foreground: #212b2b;
+    --popover: #ffffff;
+    --popover-foreground: #212b2b;
+    --primary: #18783c;
+    --primary-foreground: #ffffff;
+    --secondary: #eaeeec;
+    --secondary-foreground: #212b2b;
+    --muted: #eaeeec;
+    --muted-foreground: #5f6c68;
+    --accent: #a8cc54;
+    --accent-foreground: #1e290c;
+    --destructive: #b42318;
+    --destructive-foreground: #ffffff;
+    --border: #d7dedb;
+    --input: #d7dedb;
+    --ring: #18783c;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: #182020;
+    --foreground: #eaeeec;
+    --card: #212b2b;
+    --card-foreground: #eaeeec;
+    --popover: #212b2b;
+    --popover-foreground: #eaeeec;
+    --primary: #86c07f;
+    --primary-foreground: #082c17;
+    --secondary: #2c3635;
+    --secondary-foreground: #eaeeec;
+    --muted: #2c3635;
+    --muted-foreground: #8c9995;
+    --accent: #a8cc54;
+    --accent-foreground: #1e290c;
+    --destructive: #f97066;
+    --destructive-foreground: #182020;
+    --border: #2c3635;
+    --input: #2c3635;
+    --ring: #86c07f;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased min-h-screen selection:bg-lime-300 selection:text-lime-950;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    caret-color: var(--primary);
+    accent-color: var(--primary);
+  }
+
+  /* Títulos em Archivo condensada: a letra de caixa de mudança */
+  h1,
+  h2 {
+    font-stretch: 72%;
+    letter-spacing: -0.005em;
+  }
+  h3 {
+    font-stretch: 88%;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .marca-texto {
+    background-image: linear-gradient(theme("colors.lime.300"), theme("colors.lime.300"));
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    animation: marcaTexto 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+  }
+  .font-display {
+    font-stretch: 72%;
+    letter-spacing: -0.005em;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Mantido por compatibilidade: superfícies sólidas, sem vidro fosco */
+.glass-panel {
+  background: var(--card);
+}
+
+/* ===== Celular: acabamento de app de iPhone ===== */
+:root {
+  --glass: rgba(250, 252, 250, 0.72);
+  --hairline: rgba(33, 43, 43, 0.14);
+  --fill: rgba(118, 128, 124, 0.12);
+  --sheet: #ffffff;
+}
+.dark {
+  --glass: rgba(33, 43, 43, 0.7);
+  --hairline: rgba(234, 238, 236, 0.12);
+  --fill: rgba(140, 153, 149, 0.2);
+  --sheet: #212b2b;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Vidro fosco das barras: só onde o conteúdo passa por baixo */
+.glass-bar {
+  background-color: var(--glass);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+}
+/* Borda de luz do vidro: um fio claro em cima, um fio escuro em volta */
+.glass-edge {
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.7), 0 0 0 0.5px var(--hairline);
+}
+.dark .glass-edge {
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.12), 0 0 0 0.5px var(--hairline);
+}
+
+@media (pointer: coarse) {
+  /* Toque afunda um pouco, como os botões do iOS */
+  .press {
+    transition: transform 0.18s cubic-bezier(0.2, 0, 0, 1), opacity 0.18s;
+  }
+  .press:active {
+    transform: scale(0.96);
+    opacity: 0.8;
+  }
+  /* Abaixo de 16px o Safari dá zoom no campo ao tocar */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: max(16px, 1em) !important;
+  }
+}
+
+@keyframes marcaTexto {
+  from {
+    background-size: 0% 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(95, 108, 104, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(95, 108, 104, 0.55);
+}

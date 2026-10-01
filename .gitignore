@@ -1,0 +1,16 @@
+# Dependências e builds (são recriados com npm install / npm run build)
+node_modules/
+.next/
+.next-*/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Chaves e senhas: NUNCA vão para o GitHub
+.env*.local
+.env
+
+# Sistema e editor
+.DS_Store
+Thumbs.db
+.vercel
