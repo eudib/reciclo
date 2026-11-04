@@ -114,6 +114,7 @@ export default function ListingDetailPage() {
   }
 
   const isOwner = user?.id === listing.ownerId;
+  const canRequest = listing.status === "disponivel";
   const status = STATUS_TOKENS[listing.status];
   const report = listing.aiReport;
 
@@ -388,18 +389,20 @@ export default function ListingDetailPage() {
           <div className={cn("mt-6 space-y-2", !isOwner && "hidden sm:block")}>
             {!isOwner ? (
               <>
-                <Button size="lg" onClick={() => setIsPickupModalOpen(true)} className="w-full">
-                  Quero, vou buscar
+                <Button size="lg" onClick={() => setIsPickupModalOpen(true)} disabled={!canRequest} className="w-full">
+                  {canRequest ? "Quero, vou buscar" : status?.label}
                 </Button>
-                <Button
-                  variant="outline"
-                  size="lg"
-                  onClick={() => setIsShippingModalOpen(true)}
-                  className="w-full"
-                >
-                  <Truck className="w-4 h-4" />
-                  <span>Receber em casa com frete</span>
-                </Button>
+                {canRequest && (
+                  <Button
+                    variant="outline"
+                    size="lg"
+                    onClick={() => setIsShippingModalOpen(true)}
+                    className="w-full"
+                  >
+                    <Truck className="w-4 h-4" />
+                    <span>Receber em casa com frete</span>
+                  </Button>
+                )}
                 <Button
                   variant="ghost"
                   onClick={handleStartChat}
@@ -469,16 +472,18 @@ export default function ListingDetailPage() {
             >
               <MessageSquare className="w-[22px] h-[22px]" />
             </button>
-            <button
-              type="button"
-              onClick={() => setIsShippingModalOpen(true)}
-              aria-label="Receber em casa com frete"
-              className="press shrink-0 w-[50px] h-[50px] grid place-items-center rounded-full bg-[var(--fill)] text-slate-800 dark:text-slate-100"
-            >
-              <Truck className="w-[22px] h-[22px]" />
-            </button>
-            <Button size="lg" onClick={() => setIsPickupModalOpen(true)} className="flex-1 h-[50px] rounded-full text-base">
-              Quero, vou buscar
+            {canRequest && (
+              <button
+                type="button"
+                onClick={() => setIsShippingModalOpen(true)}
+                aria-label="Receber em casa com frete"
+                className="press shrink-0 w-[50px] h-[50px] grid place-items-center rounded-full bg-[var(--fill)] text-slate-800 dark:text-slate-100"
+              >
+                <Truck className="w-[22px] h-[22px]" />
+              </button>
+            )}
+            <Button size="lg" onClick={() => setIsPickupModalOpen(true)} disabled={!canRequest} className="flex-1 h-[50px] rounded-full text-base">
+              {canRequest ? "Quero, vou buscar" : status?.label}
             </Button>
           </div>
         </div>

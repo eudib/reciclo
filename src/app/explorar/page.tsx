@@ -271,7 +271,7 @@ export default function ExplorarPage() {
 
   useEffect(() => {
     getListings().then((data) => {
-      setListings(data);
+      setListings(data.filter((l) => l.status === "disponivel"));
       setLoaded(true);
     });
   }, []);
