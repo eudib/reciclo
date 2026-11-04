@@ -193,7 +193,7 @@ export default function ChatDetailPage() {
         </div>
 
         {/* Atalhos Rápidos para Retirada e Entrega */}
-        {listing?.status === "disponivel" && (
+        {listing?.status === "disponivel" && listing.ownerId !== user?.id && (
           <div className="flex items-center gap-2 pl-1 sm:pl-0 sm:self-center shrink-0">
             <Button
               variant="outline"
