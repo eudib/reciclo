@@ -86,6 +86,11 @@ export default function AnunciarWizardPage() {
   const [publishError, setPublishError] = useState("");
   const [publishPhase, setPublishPhase] = useState<"" | "salvando" | "revisando">("");
 
+  // O aviso de um passo não acompanha a pessoa para o passo seguinte
+  React.useEffect(() => {
+    setPublishError("");
+  }, [currentStep]);
+
   // Step 3: Revisão Profissional (Contestação)
   const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
   const [reviewReason, setReviewReason] = useState("");
@@ -201,6 +206,14 @@ export default function AnunciarWizardPage() {
   const handleConfirmReview = async () => {
     setHasRequestedReview(true);
     setIsReviewModalOpen(false);
+  };
+
+  const detailsError = () => {
+    if (!title.trim()) return "Escreva um título para o anúncio.";
+    if (![heightCm, widthCm, depthCm, weightKg].every((v) => v > 0))
+      return "Altura, largura, fundo e peso precisam ser maiores que zero.";
+    if (!Number.isInteger(quantity) || quantity < 1) return "A quantidade precisa ser pelo menos 1.";
+    return "";
   };
 
   // Publicação Final do Anúncio
@@ -974,6 +987,10 @@ export default function AnunciarWizardPage() {
             <Button
               type="button"
               onClick={() => {
+                if (currentStep === 4 && detailsError()) {
+                  setPublishError(detailsError());
+                  return;
+                }
                 if (currentStep === 1 && !aiReport && photos.length > 0) {
                   handleAnalyzeWithAI();
                 }
