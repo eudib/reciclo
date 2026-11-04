@@ -130,6 +130,15 @@ export default function AnunciarWizardPage() {
 
   const [isPublishing, setIsPublishing] = useState(false);
 
+  // Ao abrir direto ou dar F5 a conta ainda não carregou quando os campos acima são criados
+  useEffect(() => {
+    if (!user) return;
+    setNeighborhood(user.neighborhood);
+    setCity(user.city);
+    setState(user.state);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user?.id]);
+
   useEffect(() => {
     getInstitutions().then((data) => {
       setInstitutions(data);
