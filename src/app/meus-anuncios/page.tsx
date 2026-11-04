@@ -442,9 +442,13 @@ export default function MeusAnunciosPage() {
                 ) : (
                   <>
                     <p className="mt-6 text-lg">
-                      <span className="text-slate-600 dark:text-slate-400">Coleta em </span>
+                      <span className="text-slate-600 dark:text-slate-400">
+                        {item.institutionCollectionDate ? "Coleta em " : "Coleta "}
+                      </span>
                       <span className="font-semibold text-slate-950 dark:text-white">
-                        {item.institutionCollectionDate || "20/04/2024"},{" "}
+                        {item.institutionCollectionDate
+                          ? item.institutionCollectionDate.split("-").reverse().join("/")
+                          : "a combinar"},{" "}
                         {item.institutionCollectionTimeWindow || "14:00 às 17:00"}
                       </span>
                     </p>
@@ -530,7 +534,7 @@ export default function MeusAnunciosPage() {
             <Button type="button" variant="ghost" onClick={() => setRescheduleItem(null)}>
               Cancelar
             </Button>
-            <Button type="button" onClick={handleConfirmReschedule}>
+            <Button type="button" onClick={handleConfirmReschedule} disabled={!newDate}>
               Salvar data
             </Button>
           </div>
