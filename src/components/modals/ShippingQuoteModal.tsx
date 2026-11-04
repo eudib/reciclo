@@ -14,12 +14,14 @@ interface ShippingQuoteModalProps {
   isOpen: boolean;
   onClose: () => void;
   listing: Listing;
+  onOrderCreated?: () => void;
 }
 
 export function ShippingQuoteModal({
   isOpen,
   onClose,
   listing,
+  onOrderCreated,
 }: ShippingQuoteModalProps) {
   const { user } = useAuthStore();
   const [selectedQuoteId, setSelectedQuoteId] = useState<string>("");
@@ -30,6 +32,7 @@ export function ShippingQuoteModal({
   );
   const [orderCreated, setOrderCreated] = useState<any>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [addressError, setAddressError] = useState(false);
 
   // Determina modalidade adequada baseada no peso, dimensões e porte
   const modalityInfo = useMemo(() => {
@@ -131,6 +134,10 @@ export function ShippingQuoteModal({
 
   const handleConfirmOrder = async () => {
     if (!user) return;
+    if (!address.trim()) {
+      setAddressError(true);
+      return;
+    }
     setIsSubmitting(true);
     try {
       const order = await createDeliveryOrder({
@@ -145,6 +152,7 @@ export function ShippingQuoteModal({
       });
 
       setOrderCreated(order);
+      onOrderCreated?.();
     } catch (err) {
       console.error(err);
     } finally {
@@ -313,11 +321,19 @@ export function ShippingQuoteModal({
               id="ship-address"
               type="text"
               value={address}
-              onChange={(e) => setAddress(e.target.value)}
+              onChange={(e) => {
+                setAddress(e.target.value);
+                setAddressError(false);
+              }}
               placeholder="Rua, número, bairro"
               autoComplete="street-address"
               className="w-full h-11 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 text-sm"
             />
+            {addressError && (
+              <p role="alert" className="mt-1.5 text-sm text-rose-700 dark:text-rose-400">
+                Informe o endereço de entrega.
+              </p>
+            )}
           </div>
 
           <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">

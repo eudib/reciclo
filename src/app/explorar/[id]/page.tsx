@@ -500,6 +500,7 @@ export default function ListingDetailPage() {
         isOpen={isShippingModalOpen}
         onClose={() => setIsShippingModalOpen(false)}
         listing={listing}
+        onOrderCreated={() => getListingById(id).then((data) => data && setListing(data))}
       />
     </div>
   );

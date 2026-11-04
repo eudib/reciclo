@@ -377,6 +377,7 @@ export default function ChatDetailPage() {
             isOpen={isShippingModalOpen}
             onClose={() => setIsShippingModalOpen(false)}
             listing={listing}
+            onOrderCreated={loadChat}
           />
         </>
       )}
