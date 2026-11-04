@@ -341,10 +341,11 @@ export default function ListingDetailPage() {
               </div>
             </dl>
 
-            {report?.confidence && (
+            {report && (
               <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">
-                Avaliado por foto com o Google Gemini, {report.confidence}% de confiança. Confira
-                pessoalmente antes de buscar.
+                {report.confidence > 0 &&
+                  `Avaliado por foto com ${report.provider ?? "IA"}, ${report.confidence}% de confiança. `}
+                Confira pessoalmente antes de buscar.
               </p>
             )}
           </section>

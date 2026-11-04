@@ -243,7 +243,7 @@ export default function AnunciarWizardPage() {
           suggestedType: itemType,
           condition,
           justification: "Estado informado por quem anunciou.",
-          confidence: 90,
+          confidence: 0,
           estimatedSize: weightKg > 30 ? "grande" : weightKg > 8 ? "medio" : "pequeno",
           estimatedWeightKg: weightKg,
           predominantMaterials: ["Mistos"],
