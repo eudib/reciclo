@@ -1,0 +1,10 @@
+# O que NÃO é enviado para a Vercel ao publicar
+.env*.local
+.env
+node_modules
+.next
+.next-*
+*.tsbuildinfo
+mobile
+atividade-css
+.agents
