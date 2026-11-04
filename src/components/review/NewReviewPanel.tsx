@@ -51,6 +51,11 @@ export function NewReviewPanel({
     if (preselectId && listings.some((l) => l.id === preselectId)) setListingId(preselectId);
   }, [preselectId, listings]);
 
+  // A lista chega depois de montar e o anúncio escolhido pode sair dela: seleciona o primeiro
+  useEffect(() => {
+    if (phase === "form" && listings[0] && !listings.some((l) => l.id === listingId)) setListingId(listings[0].id);
+  }, [phase, listings, listingId]);
+
   // Ao trocar de anúncio, o estado pedido volta a ficar em aberto e o card escolhido fica à vista
   useEffect(() => {
     setWanted(null);
