@@ -137,6 +137,10 @@ export default function AnunciarWizardPage() {
     });
   }, []);
 
+  // O laudo pode chegar depois de a pessoa digitar: a decisão usa os valores atuais, não os do clique
+  const latestText = React.useRef({ title, description, titleTouched, descTouched });
+  latestText.current = { title, description, titleTouched, descTouched };
+
   // Executa Análise por IA via Route Handler
   const handleAnalyzeWithAI = async () => {
     if (photos.length === 0) return;
@@ -155,8 +159,9 @@ export default function AnunciarWizardPage() {
     setItemType(report.suggestedType);
     setCondition(report.condition);
     if (report.estimatedWeightKg) setWeightKg(report.estimatedWeightKg);
-    if (report.suggestedTitle && (!titleTouched || !title.trim())) setTitle(report.suggestedTitle);
-    if (report.justification && (!descTouched || !description.trim())) setDescription(report.justification);
+    const now = latestText.current;
+    if (report.suggestedTitle && (!now.titleTouched || !now.title.trim())) setTitle(report.suggestedTitle);
+    if (report.justification && (!now.descTouched || !now.description.trim())) setDescription(report.justification);
   };
 
   // Fotos novas (botão, arrastar ou Ctrl+V) entram reduzidas e invalidam o laudo antigo
