@@ -38,12 +38,14 @@ export function NewReviewPanel({
 }) {
   const reduce = useReducedMotion();
   const [listingId, setListingId] = useState(preselectId ?? listings[0]?.id ?? "");
-  const listing = listings.find((l) => l.id === listingId) ?? null;
+  const [phase, setPhase] = useState<Phase>("form");
+  // Com a revisão pendente o anúncio sai de `listings`; guarda o do pedido em andamento
+  const [sentListing, setSentListing] = useState<Listing | null>(null);
+  const listing = listings.find((l) => l.id === listingId) ?? (phase === "form" ? null : sentListing);
   const [wanted, setWanted] = useState<ConditionState | null>(null);
   const [reason, setReason] = useState("");
   const [photos, setPhotos] = useState<string[]>([]);
   const [photoError, setPhotoError] = useState("");
-  const [phase, setPhase] = useState<Phase>("form");
   const [ticket, setTicket] = useState<ProfessionalReviewTicket | null>(null);
   const [error, setError] = useState<AIErrorKind | null>(null);
 
@@ -92,6 +94,7 @@ export function NewReviewPanel({
 
   const submit = async () => {
     if (!listing || !wanted) return;
+    setSentListing(listing);
     const t = await createReviewTicket({
       listingId: listing.id,
       listingTitle: listing.title,
@@ -123,7 +126,7 @@ export function NewReviewPanel({
     }[ticket.decision];
   }, [ticket]);
 
-  if (listings.length === 0) {
+  if (listings.length === 0 && phase === "form") {
     return (
       <div className="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-6">
         <p className="font-semibold text-slate-900 dark:text-slate-100">Você ainda não tem anúncios</p>
