@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { createUser } from "@/lib/db/storage";
+import { useAuthStore } from "@/lib/auth/auth-store";
 import { Logo } from "@/components/ui/Logo";
 
 export default function CadastroPage() {
@@ -70,6 +71,7 @@ export default function CadastroPage() {
         avatar: avatarUrl,
         bio: "",
       });
+      await useAuthStore.getState().refreshUser();
 
       router.push("/explorar");
     } catch (err: any) {
