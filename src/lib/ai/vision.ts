@@ -85,7 +85,8 @@ async function withGroq<T>(prompt: string, images: { mimeType: string; data: str
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env.GROQ_API_KEY}` },
     signal: AbortSignal.timeout(45_000),
     body: JSON.stringify({
-      model: process.env.GROQ_MODEL || "meta-llama/llama-4-scout-17b-16e-instruct",
+      // O Llama 4 Scout saiu do Groq; o Qwen 3.8 é o modelo com visão disponível no plano gratuito
+      model: process.env.GROQ_MODEL || "qwen/qwen3.8-27b",
       temperature: 0.2,
       response_format: { type: "json_object" },
       messages: [
