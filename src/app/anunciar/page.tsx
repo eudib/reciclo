@@ -173,17 +173,29 @@ export default function AnunciarWizardPage() {
     if (report.justification && (!now.descTouched || !now.description.trim())) setDescription(report.justification);
   };
 
+  // A tela abre com o sofá de exemplo; a primeira foto escolhida pela pessoa substitui ele em vez de somar
+  const isOnlyDefaultPhoto = (list: string[]) => list.length === 1 && list[0] === SAMPLE_PHOTOS[0].url;
+
+  // Ao trocar o sofá de exemplo, o texto do sofá também sai; o laudo da IA preenche título e descrição
+  const resetDefaultTexts = (nextTitle: string, nextCat?: ItemCategory) => {
+    if (!latestText.current.titleTouched) setTitle(nextTitle);
+    if (nextCat) setCategory(nextCat);
+    if (!latestText.current.descTouched) setDescription(`${nextTitle} para doação.`);
+  };
+
   // Fotos novas (botão, arrastar ou Ctrl+V) entram reduzidas e invalidam o laudo antigo
   const addPhotoFiles = async (files: File[]) => {
     setPhotoError("");
-    const room = 6 - photos.length;
+    const replacingDefault = isOnlyDefaultPhoto(photos);
+    const room = replacingDefault ? 6 : 6 - photos.length;
     if (room <= 0) {
       setPhotoError("Já tem 6 fotos. Remova uma para adicionar outra.");
       return;
     }
     try {
       const added = await Promise.all(files.slice(0, room).map((f) => compressImage(f)));
-      setPhotos((prev) => [...prev, ...added].slice(0, 6));
+      setPhotos((prev) => (isOnlyDefaultPhoto(prev) ? added : [...prev, ...added]).slice(0, 6));
+      if (replacingDefault) resetDefaultTexts("Objeto para doação");
       setAiReport(null);
       if (files.length > room) setPhotoError(`Só cabiam mais ${room}. As outras ficaram de fora.`);
     } catch (e) {
@@ -203,12 +215,15 @@ export default function AnunciarWizardPage() {
 
   // Upload simulado de imagem
   const handleAddSamplePhoto = (sampleUrl: string, sampleTitle: string, sampleCat: ItemCategory) => {
-    if (photos.length >= 6) return;
-    setPhotos([...photos, sampleUrl]);
-    if (!title || title === "Sofá Retrátil 3 Lugares Suede Cinza") {
-      setTitle(sampleTitle);
-      setCategory(sampleCat);
+    if (photos.includes(sampleUrl)) return;
+    if (isOnlyDefaultPhoto(photos) || photos.length === 0) {
+      setPhotos([sampleUrl]);
+      resetDefaultTexts(sampleTitle, sampleCat);
+    } else {
+      if (photos.length >= 6) return;
+      setPhotos([...photos, sampleUrl]);
     }
+    setAiReport(null);
   };
 
   const handleRemovePhoto = (idx: number) => {
