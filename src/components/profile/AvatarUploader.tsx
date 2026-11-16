@@ -94,7 +94,8 @@ export function AvatarUploader({
       <div className="text-center sm:text-left">
         <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">Foto de perfil</p>
         <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400 max-w-xs">
-          Arraste uma imagem para a tela, cole com Ctrl+V ou escolha do seu aparelho. Um rosto bem iluminado passa mais confiança.
+          <span className="sm:hidden">Tire uma foto ou escolha da galeria.</span>
+          <span className="hidden sm:inline">Arraste uma imagem para a tela, cole com Ctrl+V ou escolha do seu aparelho.</span> Um rosto bem iluminado passa mais confiança.
         </p>
         <div className="mt-3 flex flex-wrap justify-center sm:justify-start gap-2">
           <button

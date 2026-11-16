@@ -472,7 +472,8 @@ export default function ExplorarPage() {
 
                           <ConditionTag
                             condition={item.condition}
-                            className="absolute -bottom-3 left-3 origin-[10px_50%] group-hover:animate-tag-swing"
+                            compactOnMobile
+                            className="absolute -bottom-3 left-2 sm:left-3 origin-[10px_50%] group-hover:animate-tag-swing"
                           />
                         </div>
 

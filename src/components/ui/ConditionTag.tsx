@@ -6,6 +6,8 @@ interface ConditionTagProps {
   condition: ConditionState;
   size?: "sm" | "lg";
   tilt?: boolean;
+  /** Em telas de celular, encolhe a etiqueta e esconde as barrinhas para caber em cards estreitos. */
+  compactOnMobile?: boolean;
   className?: string;
 }
 
@@ -17,10 +19,12 @@ export function ConditionTag({
   condition,
   size = "sm",
   tilt = true,
+  compactOnMobile = false,
   className,
 }: ConditionTagProps) {
   const grade = CONDITION_GRADE[condition] ?? 3;
   const isLarge = size === "lg";
+  const compact = compactOnMobile && !isLarge;
   const notch = isLarge ? 14 : 10;
   const hole = isLarge ? 4 : 3;
 
@@ -44,18 +48,22 @@ export function ConditionTag({
         style={shape}
         className={cn(
           "flex items-center bg-kraft-300 text-kraft-900",
-          isLarge ? "gap-3 pl-8 pr-4 py-2.5" : "gap-2 pl-[22px] pr-3 py-1.5"
+          isLarge
+            ? "gap-3 pl-8 pr-4 py-2.5"
+            : compact
+              ? "gap-2 pl-[19px] pr-2.5 py-1.5 sm:pl-[22px] sm:pr-3"
+              : "gap-2 pl-[22px] pr-3 py-1.5"
         )}
       >
         <span
           className={cn(
             "font-bold leading-none whitespace-nowrap font-display",
-            isLarge ? "text-2xl" : "text-sm"
+            isLarge ? "text-2xl" : compact ? "text-[13px] sm:text-sm" : "text-sm"
           )}
         >
           {condition}
         </span>
-        <span className="flex items-end gap-[2px]" aria-hidden>
+        <span className={cn("items-end gap-[2px]", compact ? "hidden sm:flex" : "flex")} aria-hidden>
           {Array.from({ length: 6 }).map((_, i) => (
             <span
               key={i}

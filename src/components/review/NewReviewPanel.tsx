@@ -261,7 +261,7 @@ export function NewReviewPanel({
                     </label>
                   )}
                 </div>
-                <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">Arraste para a tela ou cole com Ctrl+V.</p>
+                <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400"><span className="sm:hidden">Tire uma foto ou escolha da galeria.</span><span className="hidden sm:inline">Arraste para a tela ou cole com Ctrl+V.</span></p>
                 {photoError && <p role="alert" className="mt-1 text-sm text-rose-700 dark:text-rose-400">{photoError}</p>}
 
                 <Button onClick={submit} disabled={!canSend} className="mt-6 w-full">

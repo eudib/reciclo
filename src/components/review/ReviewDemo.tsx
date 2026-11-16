@@ -77,7 +77,7 @@ export function ReviewDemo() {
               transition={{ type: "spring", stiffness: 380, damping: 18, delay: reduce ? 0 : 1.6 }}
             />
           </div>
-          <p className="mt-2 text-xs text-slate-400">Fotos extras: arraste, cole com Ctrl+V ou escolha.</p>
+          <p className="mt-2 text-xs text-slate-400">Fotos extras: <span className="sm:hidden">tire ou escolha da galeria.</span><span className="hidden sm:inline">arraste, cole com Ctrl+V ou escolha.</span></p>
         </motion.div>
 
 

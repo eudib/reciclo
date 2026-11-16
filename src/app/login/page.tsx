@@ -156,7 +156,7 @@ function LoginScreen() {
   const greetingUser = status === "success" ? recognized ?? lastUser : recognized;
 
   return (
-    <div className="min-h-screen grid lg:grid-cols-[1.08fr_1fr]">
+    <div className="relative min-h-screen grid lg:grid-cols-[1.08fr_1fr]">
       {/* Lado da marca: a esteira infinita de objetos */}
       <section className="relative overflow-hidden bg-reusa-950 text-white px-6 pt-6 pb-8 sm:px-10 lg:p-12 xl:p-16 flex flex-col lg:justify-between gap-8">
         <div className="flex justify-center lg:justify-start">
@@ -196,13 +196,14 @@ function LoginScreen() {
       </section>
 
       {/* Lado do formulário */}
-      <section className="relative flex flex-col px-5 py-8 sm:px-10">
-        <div className="flex justify-end">
+      <section className="lg:relative flex flex-col px-5 pt-2 pb-8 sm:px-10 sm:py-8">
+        {/* No celular o botão de tema sobe para o canto do topo verde, ao lado do logo */}
+        <div className="absolute top-4 right-3 z-10 sm:top-6 sm:right-6 lg:static lg:flex lg:justify-end">
           <button
             type="button"
             onClick={toggleTheme}
             aria-label={theme === "dark" ? "Usar tema claro" : "Usar tema escuro"}
-            className="w-10 h-10 grid place-items-center rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors"
+            className="w-10 h-10 grid place-items-center rounded-full transition-colors text-slate-200 hover:bg-white/10 lg:text-slate-600 lg:dark:text-slate-300 lg:hover:bg-slate-200/70 lg:dark:hover:bg-slate-800"
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
@@ -531,7 +532,7 @@ function LoginScreen() {
           {/* Contas de teste penduradas como etiquetas de doação */}
           <div className="mt-12">
             <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">Contas de teste</p>
-            <p className="text-sm text-slate-600 dark:text-slate-400">Clique numa etiqueta e o login se preenche sozinho.</p>
+            <p className="text-sm text-slate-600 dark:text-slate-400"><span className="lg:hidden">Toque</span><span className="hidden lg:inline">Clique</span> numa etiqueta e o login se preenche sozinho.</p>
             <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-4">
               {users.slice(0, 4).map((u, i) => (
                 <li key={u.id}>

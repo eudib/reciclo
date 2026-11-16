@@ -477,7 +477,8 @@ export default function AnunciarWizardPage() {
                         Adicionar foto
                       </span>
                       <span className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                        Clique, arraste ou cole com Ctrl+V
+                        <span className="sm:hidden">Tire uma foto ou escolha da galeria</span>
+                        <span className="hidden sm:inline">Clique, arraste ou cole com Ctrl+V</span>
                       </span>
                       <input
                         type="file"
@@ -1095,7 +1096,8 @@ export default function AnunciarWizardPage() {
               )}
             </div>
             <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
-              Um close do detalhe que a foto enganou. Pode arrastar para a tela ou colar com Ctrl+V.
+              Um close do detalhe que a foto enganou.
+              <span className="hidden sm:inline"> Pode arrastar para a tela ou colar com Ctrl+V.</span>
             </p>
           </div>
 

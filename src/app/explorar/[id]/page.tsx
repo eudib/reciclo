@@ -161,8 +161,8 @@ export default function ListingDetailPage() {
 
   return (
     <div className="max-w-[1600px] mx-auto">
-      <div className="flex items-center justify-end sm:justify-between mb-3 sm:mb-6 -mt-1 sm:mt-0">
-        {/* No celular o voltar fica na barra do topo */}
+      <div className="hidden sm:flex items-center justify-between mb-6">
+        {/* No celular o voltar fica na barra do topo e salvar/compartilhar ficam sobre a foto */}
         <Link
           href="/explorar"
           className="hidden sm:inline-flex items-center gap-1.5 text-sm text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white"
@@ -203,7 +203,7 @@ export default function ListingDetailPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-10 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-6 sm:gap-y-10 items-start">
         {/* Fotos e laudo */}
         {/* No celular esta coluna se desfaz para o laudo vir depois do título e das ações */}
         <div className="contents lg:block lg:col-span-7 lg:space-y-12">
@@ -243,6 +243,27 @@ export default function ListingDetailPage() {
                   className="absolute inset-0 w-full h-full object-cover cursor-grab active:cursor-grabbing select-none"
                 />
               </AnimatePresence>
+
+              <div className="sm:hidden absolute z-10 top-3 right-3 flex gap-2">
+                <button
+                  onClick={toggleSaved}
+                  aria-pressed={isLiked}
+                  aria-label={isLiked ? "Salvo" : "Salvar"}
+                  className={cn(
+                    "press w-10 h-10 grid place-items-center rounded-full bg-slate-950/40 backdrop-blur-md",
+                    isLiked ? "text-rose-300" : "text-white"
+                  )}
+                >
+                  <Heart className={cn("w-5 h-5", isLiked && "fill-current")} />
+                </button>
+                <button
+                  onClick={handleShare}
+                  aria-label={copiedLink ? "Link copiado" : "Compartilhar"}
+                  className="press w-10 h-10 grid place-items-center rounded-full bg-slate-950/40 backdrop-blur-md text-white"
+                >
+                  {copiedLink ? <Check className="w-5 h-5" /> : <Share2 className="w-5 h-5" />}
+                </button>
+              </div>
 
               {photoCount > 1 && (
                 <>

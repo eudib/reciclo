@@ -180,3 +180,12 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(95, 108, 104, 0.55);
 }
+
+/* iPhone dá zoom sozinho ao focar campo com letra menor que 16px; em telas de toque o mínimo é 16px */
+@media (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  textarea,
+  select {
+    font-size: max(16px, 1em);
+  }
+}

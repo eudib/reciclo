@@ -345,7 +345,7 @@ export default function ChatDetailPage() {
             type="text"
             value={textInput}
             onChange={(e) => setTextInput(e.target.value)}
-            placeholder="Escreva uma mensagem ou cole uma foto"
+            placeholder="Escreva uma mensagem"
             aria-label="Mensagem"
             className="flex-1 min-w-0 h-10 md:h-11 rounded-full md:rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 md:px-3.5 text-[15px] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-reusa-700 focus:ring-1 focus:ring-reusa-700"
           />
